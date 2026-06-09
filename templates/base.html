@@ -1,0 +1,19 @@
+<DOCTYPE html>
+    <html>
+        <head>
+            <title>Cricket Live</title>
+            <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+        </head>
+        <body>
+
+            <div class ="navbar">
+                <a href="/">home</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </div>
+
+            {%block content%}
+            {%endblock %}
+        </body>
+    </html>
+</DOCTYPE>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class ="container">
+    <h1>Welcome to Cricket Live. </h1>
+    {% for match in matches %}
+    <div class ="match-card">
+        <h3>{{match.team1}}  vs  {{match.team2}}</h3>
+        <p>Score : {{match.score}}</p>
+        <p>Status : {{match.status}}</p>
+        <a href="/match/{{match.id}}">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
