@@ -174,6 +174,12 @@ def sitemap():
     with open("sitemap.xml", "r") as f:
         content = f.read()
     return Response(content, mimetype="application/xml")
+@app.route('/sitemap.xml')
+def sitemap():
+    return Response(
+        render_template('sitemap.xml'),
+        mimetype='application/xml'
+    )
 
 
 if __name__ == "__main__":
