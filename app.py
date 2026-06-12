@@ -169,11 +169,6 @@ def contact():
     return render_template("contact.html")
 from flask import Response
 
-@app.route("/sitemap.xml")
-def sitemap():
-    with open("sitemap.xml", "r") as f:
-        content = f.read()
-    return Response(content, mimetype="application/xml")
 @app.route('/sitemap.xml')
 def sitemap():
     return Response(
