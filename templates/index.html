@@ -1,15 +1,84 @@
 {% extends "base.html" %}
-
 {% block content %}
-<div class ="container">
-    <h1>Welcome to Cricket Live. </h1>
+<div class="container">
+
+    <div class="hero-banner">
+        <h2>Live Scores & Updates</h2>
+        <h1>🏏 CricLive</h1>
+    </div>
+    {% if error %}
+<div class="error-box">⚠️ {{ error }}</div>
+{% endif %}
+
+    {% for league, matches in grouped.items() %}
+
+    <!-- League Section -->
+    <div class="league-header">
+        <span class="league-icon">🏆</span>
+        <span class="league-name">{{ league }}</span>
+        <span class="league-count">{{ matches|length }} match{{ 'es' if matches|length > 1 else '' }}</span>
+    </div>
+
+    <div class="cards-grid">
     {% for match in matches %}
-    <div class ="match-card">
-        <h3>{{match.team1}}  vs  {{match.team2}}</h3>
-        <p>Score : {{match.score}}</p>
-        <p>Status : {{match.status}}</p>
-        <a href="/match/{{match.id}}">View Details</a>
+    <div class="match-card">
+
+        <!-- Tournament name + match type badge -->
+        <div class="card-header">
+            <span class="tournament-name">{{ match.name | truncate(35) }}</span>
+            <span class="match-type">{{ match.matchType | upper }}</span>
+        </div>
+
+        <!-- Teams and scores -->
+        <div class="teams-section">
+            {% if match.teamInfo %}
+
+            <div class="team-row">
+                <div class="team-left">
+                    <img src="{{ match.teamInfo[0].img }}" class="team-flag" />
+                    <span class="team-name">{{ match.teamInfo[0].shortname }}</span>
+                </div>
+                <span class="team-score">
+                    {% if match.score and match.score|length > 0 %}
+                        {{ match.score[0].r }}-{{ match.score[0].w }}
+                        <span class="team-overs">({{ match.score[0].o }})</span>
+                    {% else %} — {% endif %}
+                </span>
+            </div>
+
+            <div class="team-row">
+                <div class="team-left">
+                    <img src="{{ match.teamInfo[1].img }}" class="team-flag" />
+                    <span class="team-name">{{ match.teamInfo[1].shortname }}</span>
+                </div>
+                <span class="team-score">
+                    {% if match.score and match.score|length > 1 %}
+                        {{ match.score[1].r }}-{{ match.score[1].w }}
+                        <span class="team-overs">({{ match.score[1].o }})</span>
+                    {% else %} — {% endif %}
+                </span>
+            </div>
+
+            {% endif %}
+        </div>
+
+        <!-- Result / status -->
+        <div class="card-footer">
+            {% if match.matchEnded %}
+                <span class="result-text">🏆 {{ match.status | truncate(40) }}</span>
+            {% elif match.matchStarted %}
+                <span class="status-live">🔴 LIVE</span>
+            {% else %}
+                <span class="status-upcoming">🕐 {{ match.date }}</span>
+            {% endif %}
+            <a href="/match/{{ match.id }}" class="card-link">Scorecard →</a>
+        </div>
+
     </div>
     {% endfor %}
+    </div>
+
+    {% endfor %}
+
 </div>
 {% endblock %}

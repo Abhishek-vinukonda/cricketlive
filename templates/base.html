@@ -1,19 +1,100 @@
-<DOCTYPE html>
+<!DOCTYPE html>
     <html>
         <head>
             <title>Cricket Live</title>
             <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         </head>
         <body>
+            <!-- Loading Screen -->
+<div id="loadingScreen">
+    <div class="loader-content">
+        <div class="cricket-ball">🏏</div>
+        <div class="loader-title">CricLive</div>
+        <div class="loader-bar">
+            <div class="loader-fill"></div>
+        </div>
+        <div class="loader-text">Loading live scores...</div>
+    </div>
+</div>
 
-            <div class ="navbar">
-                <a href="/">home</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
-            </div>
+            <div class="navbar">
+    <a href="/" class="navbar-brand">🏏 CricLive</a>
+    <a href="/">Home</a>
+    <a href="/players">Players</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/standings">Standings</a>
+</div>
+<!-- Live Ticker -->
+<div class="ticker-wrapper">
+    <div class="ticker-label">🔴 LIVE</div>
+    <div class="ticker-track" id="tickerTrack">
+        <span class="ticker-loading">Loading live scores...</span>
+    </div>
+</div>
 
             {%block content%}
             {%endblock %}
+            <script>
+// Hide loading screen when page is ready
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        document.getElementById('loadingScreen').classList.add('hidden');
+    }, 1500); // shows for 1.5 seconds
+});
+</script>
         </body>
     </html>
 </DOCTYPE>
+
+<script>
+async function loadTicker() {
+    try {
+        const res = await fetch('/ticker');
+        const matches = await res.json();
+
+        let html = '';
+
+        matches.forEach(match => {
+            if (!match.teamInfo || match.teamInfo.length < 2) return;
+
+            const team1 = match.teamInfo[0].shortname || '?';
+            const team2 = match.teamInfo[1].shortname || '?';
+
+            let scoreText = '';
+            if (match.score && match.score.length > 0) {
+                const s1 = match.score[0];
+                scoreText = `${s1.r}/${s1.w} (${s1.o})`;
+            }
+
+            let statusDot = '';
+            if (!match.matchEnded && match.matchStarted) {
+                statusDot = '<span style="color:#dc2626">●</span>';
+            }
+
+            html += `
+                <a href="/match/${match.id}" class="ticker-item">
+                    ${statusDot}
+                    <span class="ticker-teams">${team1} vs ${team2}</span>
+                    <span class="ticker-dot">•</span>
+                    <span class="ticker-score">${scoreText || match.status}</span>
+                </a>
+            `;
+        });
+
+        // Double the content so scroll looks infinite
+        const track = document.getElementById('tickerTrack');
+        track.innerHTML = html + html;
+
+    } catch(e) {
+        console.log('Ticker error:', e);
+    }
+}
+
+// Load on page open
+loadTicker();
+
+// Refresh ticker every 60 seconds
+setInterval(loadTicker, 900000);
+</script>

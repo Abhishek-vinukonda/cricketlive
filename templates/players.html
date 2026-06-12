@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+    <div class="hero-banner">
+        <h2>Find Any Player</h2>
+        <h1>🏏 Player Profiles</h1>
+    </div>
+
+    <!-- Search bar -->
+    <form action="/player/search" method="GET" class="search-form">
+        <input
+            type="text"
+            name="name"
+            placeholder="Search player... e.g. Virat Kohli"
+            class="search-input"
+            required
+        />
+        <button type="submit" class="btn btn-blue">Search</button>
+    </form>
+
+    <!-- Error -->
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <!-- Player profile -->
+    {% if player %}
+    <div class="player-profile">
+
+        <!-- Header -->
+        <div class="player-header">
+            {% if player.playerImg %}
+            <img src="{{ player.playerImg }}" class="player-img" />
+            {% else %}
+            <div class="player-img-placeholder">👤</div>
+            {% endif %}
+            <div class="player-info">
+                <h1>{{ player.name }}</h1>
+                <p>🌍 {{ player.country }}</p>
+                <p>🎂 Born: {{ player.dateOfBirth }}</p>
+                <p>🏏 Role: {{ player.role }}</p>
+                <p>🤚 Batting: {{ player.battingStyle }}</p>
+                <p>🎳 Bowling: {{ player.bowlingStyle }}</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        {% if player.stats %}
+        <h2>📊 Career Stats</h2>
+        <div class="stats-grid">
+            {% for stat in player.stats %}
+            <div class="stat-card">
+                <div class="stat-type">{{ stat.fn }} — {{ stat.matchtype | upper }}</div>
+                <div class="stat-value">{{ stat.value }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

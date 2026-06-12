@@ -1,29 +1,1033 @@
-body{
-    font-family: Arial,sana-serif;
-    margin: 0;
-    background-color: #f7f3f3;
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ── Base ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #e2e8f0;
+    background-image: url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
 }
 
-.navbar{
-    background-color: #4a5f71;
-    color: White;
-    padding: 15px;
+/* ── Navbar ── */
+.navbar {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
+.navbar-brand {
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    margin-right: auto;
+}
+.navbar a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+.navbar a:hover { color: #fbbf24; }
 
+/* ── Container ── */
 .container {
-    padding: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
 }
 
+/* ── Page title ── */
+h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 24px;
+}
+h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin: 24px 0 12px;
+}
+
+/* ── Match card ── */
 .match-card {
-    background: rgb(227, 206, 207);
-    padding: 15px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #3b82f6;
+}
+.match-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+
+.match-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+.match-card p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 6px 0;
+}
+.match-card p strong {
+    color: #cbd5e1;
+}
+
+/* ── Status badges ── */
+.status-live {
+    background: #dc2626;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    animation: blink 1s infinite;
+}
+.status-upcoming {
+    background: #2563eb;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.status-completed {
+    background: #16a34a;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+}
+
+/* ── Scorecard inning card ── */
+.inning-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.inning-card .inning-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #93c5fd;
+}
+.inning-card .inning-score {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f1f5f9;
+}
+.inning-card .inning-overs {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
     border-radius: 10px;
-    margin-top:20px;
-    box-shadow:0 2px 5px rgba(0,0,0,12);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-top: 12px;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
 }
-.match-card h3{
-    color: #1e3a8a;
+.btn-blue {
+    background: #2563eb;
+    color: white;
 }
-.match-card p{
-    margin: 5px 0;
+.btn-blue:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+.btn-red {
+    background: #dc2626;
+    color: white;
+}
+.btn-red:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* ── Top banner ── */
+.hero-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+.hero-banner h2 {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin: 0 0 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.hero-banner h1 {
+    font-size: 32px;
+    color: white;
+    margin: 0;
+}
+/* ── Cards grid ── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+/* ── Match card (override) ── */
+.match-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #3b82f6;
+    cursor: pointer;
+}
+.match-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ── Card header ── */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.tournament-name {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+.match-type {
+    background: #1d4ed8;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+/* ── Teams ── */
+.teams-section {
+    margin-bottom: 12px;
+}
+.team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.team-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.team-flag {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.team-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+.team-score {
+    font-size: 14px;
+    font-weight: 800;
+    color: #f1f5f9;
+}
+.team-overs {
+    font-size: 11px;
+    font-weight: 400;
+    color: #94a3b8;
+}
+
+/* ── Card footer ── */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+.result-text {
+    font-size: 11px;
+    color: #4ade80;
+    font-weight: 600;
+    flex: 1;
+    margin-right: 8px;
+}
+.card-link {
+    font-size: 11px;
+    color: #60a5fa;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.card-link:hover { color: #93c5fd; }
+
+/* ── League header ── */
+.league-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+.league-icon {
+    font-size: 18px;
+}
+.league-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f1f5f9;
+    flex: 1;
+}
+.league-count {
+    font-size: 11px;
+    color: #64748b;
+    background: rgba(255,255,255,0.08);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+/* ── Ticker ── */
+.ticker-wrapper {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    height: 36px;
+}
+.ticker-label {
+    background: #dc2626;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    z-index: 1;
+    letter-spacing: 1px;
+}
+.ticker-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: ticker-scroll 40s linear infinite;
+    padding-left: 20px;
+}
+.ticker-track:hover {
+    animation-play-state: paused;
+}
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 40px;
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+}
+.ticker-item:hover {
+    color: #fbbf24;
+}
+.ticker-item .ticker-teams {
+    font-weight: 700;
+    color: #f1f5f9;
+}
+.ticker-item .ticker-score {
+    color: #4ade80;
+    font-weight: 700;
+}
+.ticker-item .ticker-dot {
+    color: #475569;
+}
+.ticker-loading {
+    font-size: 12px;
+    color: #64748b;
+}
+@keyframes ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ── Search form ── */
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.search-input {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+.search-input::placeholder { color: #64748b; }
+.search-input:focus {
+    border-color: #3b82f6;
+    background: rgba(255,255,255,0.12);
+}
+
+/* ── Error box ── */
+.error-box {
+    background: rgba(220,38,38,0.15);
+    border: 1px solid rgba(220,38,38,0.3);
+    color: #fca5a5;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ── Player profile ── */
+.player-profile {
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.player-header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+.player-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3b82f6;
+}
+.player-img-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    border: 3px solid #3b82f6;
+}
+.player-info h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+.player-info p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 4px 0;
+}
+
+/* ── Stats grid ── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+.stat-card {
+    background: rgba(115, 111, 111, 0.036);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.12);
+}
+.stat-type {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f1f5f9;
+}
+/* ── Series grid ── */
+.series-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+/* ── Series card ── */
+.series-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #f59e0b;
+}
+.series-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    background: rgba(255,255,255,0.12);
+}
+
+/* ── Series header ── */
+.series-header {
+    margin-bottom: 14px;
+}
+.series-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+.series-dates {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* ── Series stats ── */
+.series-info {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.series-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+.series-stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #f59e0b;
+}
+.series-stat-label {
+    font-size: 10px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+/* ── Team tags ── */
+.series-teams {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.team-tag {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+/* ── About page ── */
+.about-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+.about-icon {
+    font-size: 48px;
+    margin-bottom: 14px;
+}
+.about-card h2 {
+    color: #f1f5f9;
+    margin: 0 0 12px;
+}
+.about-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ── Features grid ── */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+.feature-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+.feature-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.12);
+}
+.feature-icon { font-size: 32px; margin-bottom: 10px; }
+.feature-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+}
+.feature-desc {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ── Tech grid ── */
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.tech-card {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 12px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #93c5fd;
+}
+
+/* ── Dev card ── */
+.dev-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.dev-avatar {
+    font-size: 48px;
+    background: rgba(255,255,255,0.1);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dev-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 4px;
+}
+.dev-desc {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* ── Contact page ── */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.contact-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+}
+.contact-icon { font-size: 28px; margin-bottom: 8px; }
+.contact-label {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+.contact-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #93c5fd;
+}
+.form-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px;
+}
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+textarea.search-input {
+    resize: vertical;
+    min-height: 100px;
+    width: 100%;
+}
+
+/* ══════════════════════════════
+   MOBILE RESPONSIVE
+   ══════════════════════════════ */
+
+@media (max-width: 768px) {
+
+    /* ── Navbar ── */
+    .navbar {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .navbar-brand {
+        font-size: 18px;
+        width: 100%;
+    }
+    .navbar a {
+        font-size: 13px;
+    }
+
+    /* ── Ticker ── */
+    .ticker-label {
+        font-size: 10px;
+        padding: 0 10px;
+    }
+    .ticker-item {
+        font-size: 11px;
+        margin-right: 24px;
+    }
+
+    /* ── Container ── */
+    .container {
+        padding: 16px 12px;
+    }
+
+    /* ── Hero banner ── */
+    .hero-banner {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+    .hero-banner h1 {
+        font-size: 22px;
+    }
+    .hero-banner h2 {
+        font-size: 12px;
+    }
+
+    /* ── Page title ── */
+    h1 { font-size: 20px; }
+    h2 { font-size: 15px; }
+
+    /* ── Cards grid — 1 column on mobile ── */
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* ── Match card ── */
+    .match-card {
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+    .match-card h3 {
+        font-size: 13px;
+    }
+
+    /* ── League header ── */
+    .league-header {
+        margin: 20px 0 10px;
+    }
+    .league-name {
+        font-size: 13px;
+    }
+
+    /* ── Series grid — 1 column ── */
+    .series-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* ── Features grid — 2 columns ── */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .feature-icon { font-size: 24px; }
+    .feature-title { font-size: 12px; }
+    .feature-desc { font-size: 11px; }
+
+    /* ── Tech grid ── */
+    .tech-card {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    /* ── Contact grid — stack on mobile ── */
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .contact-card {
+        flex: 1;
+        min-width: 120px;
+        padding: 12px;
+    }
+    .contact-icon { font-size: 20px; }
+    .contact-value { font-size: 11px; }
+
+    /* ── Player profile ── */
+    .player-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+        gap: 14px;
+    }
+    .player-img {
+        width: 80px;
+        height: 80px;
+    }
+    .player-img-placeholder {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    .stat-value { font-size: 18px; }
+
+    /* ── Search form ── */
+    .search-form {
+        flex-direction: column;
+    }
+    .search-input {
+        width: 100%;
+    }
+    .btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    /* ── Dev card ── */
+    .dev-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px;
+    }
+
+    /* ── About card ── */
+    .about-card {
+        padding: 20px 14px;
+    }
+
+    /* ── Inning card ── */
+    .inning-card {
+        padding: 12px 14px;
+    }
+    .inning-card .inning-score {
+        font-size: 18px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+/* ── Extra small phones ── */
+@media (max-width: 380px) {
+    .navbar a { font-size: 11px; }
+    .cards-grid { gap: 8px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr; }
+}
+/* ── Loading screen ── */
+#loadingScreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#loadingScreen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+.loader-content {
+    text-align: center;
+}
+.cricket-ball {
+    font-size: 60px;
+    animation: ballBounce 0.8s infinite alternate;
+    display: block;
+    margin-bottom: 16px;
+}
+@keyframes ballBounce {
+    from { transform: translateY(0px);   }
+    to   { transform: translateY(-20px); }
+}
+.loader-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+}
+.loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin: 0 auto 12px;
+    overflow: hidden;
+}
+.loader-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: 10px;
+    animation: fillBar 1.5s ease forwards;
+}
+@keyframes fillBar {
+    0%   { width: 0%; }
+    100% { width: 100%; }
+}
+.loader-text {
+    font-size: 13px;
+    color: #64748b;
+    animation: blink 1s infinite;
+}
+
+/* Mobile loader */
+@media (max-width: 768px) {
+    .cricket-ball  { font-size: 48px; }
+    .loader-title  { font-size: 26px; }
+    .loader-bar    { width: 160px; }
 }

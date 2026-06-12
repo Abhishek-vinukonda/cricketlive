@@ -1,12 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Match Details</title>
-</head>
-<body>
-    <h1>{{match.team1}}  vs  {{match.team2}}</h1>
-    <h2>Score : {{match.score}}</h2>
-    <h2>Status : {{match.status}}</h2>
-    <a href="/">Back to Home</a>
-</body>
-</html>
+{% if match.score %}
+<h2>📊 Scorecard</h2>
+    {% for inning in match.score %}
+    <div class="inning-card">
+        <div>
+            <div class="inning-name">{{ inning.inning }}</div>
+            <div class="inning-overs">{{ inning.o }} overs</div>
+        </div>
+        <div style="text-align:right">
+            <div class="inning-score">{{ inning.r }}/{{ inning.w }}</div>
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}

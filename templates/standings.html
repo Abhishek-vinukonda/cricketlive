@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+    <div class="hero-banner">
+        <h2>Tournament Standings</h2>
+        <h1>🏆 Points Table</h1>
+    </div>
+
+    {% if series_list %}
+    <div class="series-grid">
+        {% for series in series_list %}
+        <div class="series-card">
+
+            <div class="series-header">
+                <span class="series-name">{{ series.name }}</span>
+                <span class="series-dates">
+                    📅 {{ series.startDate }} → {{ series.endDate }}
+                </span>
+            </div>
+
+            <div class="series-info">
+                <div class="series-stat">
+                    <span class="series-stat-value">{{ series.matches }}</span>
+                    <span class="series-stat-label">Matches</span>
+                </div>
+                <div class="series-stat">
+                    <span class="series-stat-value">{{ series.matchType | upper }}</span>
+                    <span class="series-stat-label">Format</span>
+                </div>
+            </div>
+
+            <div class="series-teams">
+                {% for team in series.teams %}
+                <span class="team-tag">{{ team }}</span>
+                {% endfor %}
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="error-box">⚠️ No series data available right now.</div>
+    {% endif %}
+
+</div>
+{% endblock %}

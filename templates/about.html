@@ -1,16 +1,80 @@
-<!DOCTYPE html>
-<html>
-    <head> 
-        <title>About</title>
-    </head>
-    <body>
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
 
-        <h1>About Cricket Live</h1>
+    <div class="hero-banner">
+        <h2>Who We Are</h2>
+        <h1>🏏 About CricLive</h1>
+    </div>
 
-        <p>
-            This is my first project about the Cricket using python and flask.
-            it displays cricket matchs and score
-        </p>
-        <a href="/">Home</a>
-    </body>
-</html>
+    <!-- About card -->
+    <div class="about-card">
+        <div class="about-icon">🏟️</div>
+        <h2>What is CricLive?</h2>
+        <p>CricLive is a real-time cricket scores and stats web app built with Python and Flask. It fetches live match data directly from the CricAPI and displays it in a clean, modern interface.</p>
+    </div>
+
+    <!-- Features grid -->
+    <h2>✨ Features</h2>
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔴</div>
+            <div class="feature-title">Live Scores</div>
+            <div class="feature-desc">Real-time scores from matches happening right now around the world</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <div class="feature-title">All Tournaments</div>
+            <div class="feature-desc">IPL, ODI, T20, Test matches and more — all in one place</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <div class="feature-title">Scorecards</div>
+            <div class="feature-desc">Full innings breakdown with runs, wickets and overs</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">👤</div>
+            <div class="feature-title">Player Profiles</div>
+            <div class="feature-desc">Search any cricket player and view their career stats</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <div class="feature-title">Live Ticker</div>
+            <div class="feature-desc">Scrolling live score ticker just like CricBuzz</div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔄</div>
+            <div class="feature-title">Auto Refresh</div>
+            <div class="feature-desc">Page refreshes every 30 seconds to keep scores updated</div>
+        </div>
+
+    </div>
+
+    <!-- Built with -->
+    <h2>🛠️ Built With</h2>
+    <div class="tech-grid">
+        <div class="tech-card">🐍<span>Python</span></div>
+        <div class="tech-card">🌶️<span>Flask</span></div>
+        <div class="tech-card">🗄️<span>SQLite</span></div>
+        <div class="tech-card">🎨<span>CSS3</span></div>
+        <div class="tech-card">⚡<span>JavaScript</span></div>
+        <div class="tech-card">🌐<span>CricAPI</span></div>
+    </div>
+
+    <!-- Developer -->
+    <div class="dev-card">
+        <div class="dev-avatar">👨‍💻</div>
+        <div>
+            <div class="dev-name">Built by Abhishek</div>
+            <div class="dev-desc">Learning Python & Flask while building real projects 🚀</div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

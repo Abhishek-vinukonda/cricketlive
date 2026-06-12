@@ -1,13 +1,54 @@
-<DOCTYPE html>
-    <html>
-        <head>
-            <title>Contact us</title>
-        </head>
-        <body>
-            <h2>Hi,I'M Abhishek </h2>
-            <p>this is the basic cricket live and score card app its not build completely yet im trying to upgrade it as soon as possiable </p>
-            <h3>Thank you</h3>
-            <a href ="/">Home</a>
-        </body>
-    </html>
-</DOCTYPE>
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+    <div class="hero-banner">
+        <h2>Get In Touch</h2>
+        <h1>📬 Contact Us</h1>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- Contact info -->
+        <div class="contact-info">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">abhishek@criclive.com</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🐙</div>
+                <div class="contact-label">GitHub</div>
+                <div class="contact-value">github.com/abhishek</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🌍</div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">India 🇮🇳</div>
+            </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="form-card">
+            <h2 style="margin-top:0">Send a Message</h2>
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" class="search-input" placeholder="Enter your name" />
+            </div>
+            <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" class="search-input" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="search-input" rows="4" placeholder="Write your message..."></textarea>
+            </div>
+            <button class="btn btn-blue" style="width:100%; padding:12px; font-size:14px;">
+                Send Message 🚀
+            </button>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
