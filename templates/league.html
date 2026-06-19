@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+    <a href="/" class="btn btn-blue">← Back to Leagues</a>
+
+    <div class="hero-banner" style="margin-top:16px">
+        <h2>{{ matches|length }} Matches</h2>
+        <h1>🏆 {{ league_name }}</h1>
+    </div>
+
+    <div class="cards-grid">
+    {% for match in matches %}
+    <a href="/match/{{ match.id }}" style="text-decoration:none">
+    <div class="match-card">
+
+        <!-- Header -->
+        <div class="card-header">
+            <span class="tournament-name">{{ match.format }}</span>
+            <span class="match-type">{{ match.format }}</span>
+        </div>
+
+        <!-- Teams -->
+        <div class="teams-section">
+
+            <!-- Home team -->
+            <div class="team-row">
+                <div class="team-left">
+                    {% if match.homeTeam.logo %}
+                    <img src="{{ match.homeTeam.logo }}" class="team-flag" />
+                    {% else %}
+                    <span style="font-size:20px">🏏</span>
+                    {% endif %}
+                    <span class="team-name">{{ match.homeTeam.abbreviation }}</span>
+                </div>
+                <span class="team-score">
+                    {% if match.state.teams.home.score %}
+                        {{ match.state.teams.home.score }}
+                        <span class="team-overs">{{ match.state.teams.home.info }}</span>
+                    {% else %} — {% endif %}
+                </span>
+            </div>
+
+            <!-- Away team -->
+            <div class="team-row">
+                <div class="team-left">
+                    {% if match.awayTeam.logo %}
+                    <img src="{{ match.awayTeam.logo }}" class="team-flag" />
+                    {% else %}
+                    <span style="font-size:20px">🏏</span>
+                    {% endif %}
+                    <span class="team-name">{{ match.awayTeam.abbreviation }}</span>
+                </div>
+                <span class="team-score">
+                    {% if match.state.teams.away.score %}
+                        {{ match.state.teams.away.score }}
+                        <span class="team-overs">{{ match.state.teams.away.info }}</span>
+                    {% else %} — {% endif %}
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer">
+            {% if match.state.description == "In play" %}
+                <span class="status-live">🔴 LIVE</span>
+            {% elif match.state.description == "Finished" %}
+                <span class="result-text">🏆 {{ match.state.report | truncate(40) if match.state.report else 'Completed' }}</span>
+            {% elif match.state.description == "Scheduled" %}
+                <span class="status-upcoming">🕐 {{ match.startTime[:10] }}</span>
+            {% else %}
+                <span class="status-upcoming">{{ match.state.description }}</span>
+            {% endif %}
+            <span class="card-link">Scorecard →</span>
+        </div>
+
+    </div>
+    </a>
+    {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

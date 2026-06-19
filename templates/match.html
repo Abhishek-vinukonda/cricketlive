@@ -1,14 +1,318 @@
-{% if match.score %}
-<h2>📊 Scorecard</h2>
-    {% for inning in match.score %}
-    <div class="inning-card">
-        <div>
-            <div class="inning-name">{{ inning.inning }}</div>
-            <div class="inning-overs">{{ inning.o }} overs</div>
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+    <a href="/" class="btn btn-blue">← Back</a>
+
+    {% if match %}
+
+    <!-- Match Header -->
+    <div class="match-header-card">
+
+        <div style="text-align:center;font-size:11px;color:#64748b;margin-bottom:12px">
+            {{ match.get('league', {}).get('name', '') }} • {{ match.get('format', '') }} • {{ match.get('startDate', '')[:10] }}
         </div>
-        <div style="text-align:right">
-            <div class="inning-score">{{ inning.r }}/{{ inning.w }}</div>
+
+        <div class="match-teams-row">
+
+            <!-- Home Team -->
+            <div class="match-team">
+                {% if match.get('homeTeam', {}).get('logo') %}
+                <img src="{{ match.homeTeam.logo }}" class="match-team-logo" />
+                {% else %}
+                <div class="match-team-logo-placeholder">🏏</div>
+                {% endif %}
+                <div class="match-team-name">{{ match.get('homeTeam', {}).get('name', '?') }}</div>
+                <div class="match-team-score">
+                    {{ match.get('state', {}).get('teams', {}).get('home', {}).get('score') or '—' }}
+                </div>
+                <div class="match-team-info">
+                    {{ match.get('state', {}).get('teams', {}).get('home', {}).get('info') or '' }}
+                </div>
+            </div>
+
+            <!-- VS -->
+            <div class="match-vs">
+                <div class="vs-text">VS</div>
+                {% set status = match.get('state', {}).get('description', '') %}
+                {% if status == "In play" %}
+                    <span class="status-live">🔴 LIVE</span>
+                {% elif status in ["Tea", "Drinks", "Lunch", "Stumps"] %}
+                    <span class="status-live">⏸️ {{ status }}</span>
+                {% elif status == "Finished" %}
+                    <span class="status-completed">✅ Finished</span>
+                {% else %}
+                    <span class="status-upcoming">🕐 {{ status }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Away Team -->
+            <div class="match-team">
+                {% if match.get('awayTeam', {}).get('logo') %}
+                <img src="{{ match.awayTeam.logo }}" class="match-team-logo" />
+                {% else %}
+                <div class="match-team-logo-placeholder">🏏</div>
+                {% endif %}
+                <div class="match-team-name">{{ match.get('awayTeam', {}).get('name', '?') }}</div>
+                <div class="match-team-score">
+                    {{ match.get('state', {}).get('teams', {}).get('away', {}).get('score') or '—' }}
+                </div>
+                <div class="match-team-info">
+                    {{ match.get('state', {}).get('teams', {}).get('away', {}).get('info') or '' }}
+                </div>
+            </div>
+
+        </div>
+
+        {% if match.get('state', {}).get('report') %}
+        <div class="match-result">🏆 {{ match.state.report }}</div>
+        {% endif %}
+
+        {% set venue = match.get('venue', {}) %}
+        {% if venue and venue.get('name') %}
+        <div style="font-size:11px;color:#64748b;text-align:center;margin-top:8px">
+            📍 {{ venue.name }}{% if venue.get('city') %}, {{ venue.city }}{% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- ⚡ LIVE IN PLAY -->
+    {% set inplay = match.get('inplayData', {}) %}
+    {% if inplay and (inplay.get('batsmen') or inplay.get('bowlers')) %}
+    <h2>⚡ Live Right Now</h2>
+
+    <div class="inplay-grid">
+
+        <!-- Batsmen -->
+        {% if inplay.get('batsmen') %}
+        <div class="inplay-card">
+            <div class="inplay-title">🏏 Batting</div>
+            {% for b in inplay.batsmen %}
+            <div class="inplay-player">
+                <div class="inplay-player-left">
+                    <img src="{{ b.team.logo }}" class="inplay-team-logo" />
+                    <div>
+                        <div class="inplay-name">{{ b.player.name }}</div>
+                        <div class="inplay-role">{{ b.player.roles[0] if b.player.roles else '' }}</div>
+                    </div>
+                </div>
+                <div class="inplay-stats">
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.runs }}</span>
+                        <span class="inplay-lbl">runs</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.balls }}</span>
+                        <span class="inplay-lbl">balls</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.fours }}</span>
+                        <span class="inplay-lbl">4s</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.sixes }}</span>
+                        <span class="inplay-lbl">6s</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.strikeRate }}</span>
+                        <span class="inplay-lbl">SR</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Bowlers -->
+        {% if inplay.get('bowlers') %}
+        <div class="inplay-card">
+            <div class="inplay-title">🎳 Bowling</div>
+            {% for b in inplay.bowlers %}
+            <div class="inplay-player">
+                <div class="inplay-player-left">
+                    <img src="{{ b.team.logo }}" class="inplay-team-logo" />
+                    <div>
+                        <div class="inplay-name">{{ b.player.name }}</div>
+                        <div class="inplay-role">{{ b.player.roles[0] if b.player.roles else '' }}</div>
+                    </div>
+                </div>
+                <div class="inplay-stats">
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.overs }}</span>
+                        <span class="inplay-lbl">ov</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.runsConceded }}</span>
+                        <span class="inplay-lbl">runs</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.wickets }}</span>
+                        <span class="inplay-lbl">wkts</span>
+                    </div>
+                    <div class="inplay-stat">
+                        <span class="inplay-val">{{ b.player.statistics.economy }}</span>
+                        <span class="inplay-lbl">eco</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    <!-- 📊 SCORECARD -->
+    {% if match.get('statistics') %}
+    <h2>📊 Scorecard</h2>
+    {% for inning in match.statistics %}
+
+    {% set team = inning.get('team', inning) %}
+
+    <!-- Inning Header -->
+    <div class="inning-header">
+        <div style="display:flex;align-items:center;gap:10px">
+            {% if team.get('logo') %}
+            <img src="{{ team.logo }}" style="width:32px;height:32px;border-radius:50%" />
+            {% endif %}
+            <div>
+                <div style="font-size:14px;font-weight:700;color:#f1f5f9">
+                    {{ team.get('name', '') }} — Inning {{ inning.get('inningNumber', '') }}
+                </div>
+                <div style="font-size:11px;color:#64748b">
+                    Extras: {{ team.get('extras', 0) }}
+                    • Wides: {{ team.get('wides', 0) }}
+                    • No balls: {{ team.get('noBalls', 0) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Batting Table -->
+    {% if team.get('inningBatsmen') %}
+    <div class="scorecard-section">
+        <div class="scorecard-header">
+            <span style="flex:2">Batter</span>
+            <span>R</span>
+            <span>B</span>
+            <span>4s</span>
+            <span>6s</span>
+            <span>SR</span>
+        </div>
+        {% for batter in team.inningBatsmen %}
+        {% if batter.runs is not none %}
+        <div class="scorecard-row {{ 'not-out' if batter.dismissalStatus == 'not out' else '' }}">
+            <div style="flex:2">
+                <div class="scorecard-name">{{ batter.player.name }}</div>
+                <div class="scorecard-dismiss">
+                    {% if batter.dismissalStatus == 'not out' %}
+                        <span style="color:#4ade80">not out</span>
+                    {% else %}
+                        {{ batter.dismissalStatus or '' }}
+                        {% if batter.dismissalFielders %}
+                            b {{ batter.dismissalFielders[0].name }}
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            <span class="scorecard-val {{ 'big-score' if batter.runs and batter.runs >= 50 else '' }}">
+                {{ batter.runs }}
+            </span>
+            <span class="scorecard-val">{{ batter.balls }}</span>
+            <span class="scorecard-val">{{ batter.fours }}</span>
+            <span class="scorecard-val">{{ batter.sixes }}</span>
+            <span class="scorecard-val">{{ batter.battingStrikeRate }}</span>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Bowling Table -->
+    {% if team.get('inningBowlers') %}
+    <div class="scorecard-section" style="margin-top:10px">
+        <div class="scorecard-header">
+            <span style="flex:2">Bowler</span>
+            <span>O</span>
+            <span>R</span>
+            <span>W</span>
+            <span>M</span>
+            <span>Eco</span>
+        </div>
+        {% for bowler in team.inningBowlers %}
+        <div class="scorecard-row">
+            <div style="flex:2">
+                <div class="scorecard-name">{{ bowler.player.name }}</div>
+                <div class="scorecard-dismiss">{{ bowler.player.roles[0] if bowler.player.roles else '' }}</div>
+            </div>
+            <span class="scorecard-val">{{ bowler.overs }}</span>
+            <span class="scorecard-val">{{ bowler.concededRuns }}</span>
+            <span class="scorecard-val {{ 'good-wickets' if bowler.wickets and bowler.wickets >= 3 else '' }}">
+                {{ bowler.wickets }}
+            </span>
+            <span class="scorecard-val">{{ bowler.maidens }}</span>
+            <span class="scorecard-val">{{ bowler.economy }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Fall of Wickets -->
+    {% if team.get('fallOfWickets') %}
+    <div class="fow-section">
+        <div style="font-size:11px;color:#64748b;font-weight:700;margin-bottom:8px">
+            FALL OF WICKETS
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+            {% for fow in team.fallOfWickets %}
+            <span class="fow-badge">
+                {{ fow.dismissalBatsman.name }}
+                {{ fow.runs }}/{{ fow.order + 1 }}
+                ({{ fow.overs }} ov)
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% endfor %}
+    {% endif %}
+
+    <!-- 👥 PLAYING XI -->
+    {% if match.get('squad') %}
+    <h2>👥 Playing XI</h2>
+    {% for team in match.squad %}
+    <div class="squad-card">
+        <div class="squad-team-name">
+            {% if team.team.logo %}
+            <img src="{{ team.team.logo }}"
+                 style="width:28px;height:28px;border-radius:50%;margin-right:10px" />
+            {% endif %}
+            {{ team.team.name }}
+        </div>
+        <div class="squad-players">
+            {% for player in team.players %}
+            <div class="squad-player">
+                <div class="squad-player-avatar">
+                    {{ player.name[0] }}
+                </div>
+                <div>
+                    <div class="squad-player-name">{{ player.name }}</div>
+                    <div class="squad-player-role">
+                        {{ player.roles[0] if player.roles else player.longBattingStyles[0] if player.longBattingStyles else '—' }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
     </div>
     {% endfor %}
-{% endif %}
+    {% endif %}
+
+    {% else %}
+    <div class="error-box">⚠️ Match not found.</div>
+    {% endif %}
+
+</div>
+{% endblock %}

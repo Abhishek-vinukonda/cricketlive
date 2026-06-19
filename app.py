@@ -1,14 +1,21 @@
 import os
-from flask import Flask, render_template, request, redirect, jsonify
+import time
 import sqlite3
 import requests
-import time
+from datetime import date
+from flask import Flask, render_template, request, redirect, jsonify, Response
 
 app = Flask(__name__)
 
+# ── API Keys ──
 API_KEY = "fcd5f6b5-c22d-45cd-9883-094fb27557c0"
+HIGHLIGHTLY_KEY = "1f702590-f1a4-446a-bd84-5bfdeb5e1c76"
+HIGHLIGHTLY_HOST = "cricket.highlightly.net"
+HIGHLIGHTLY_URL = "https://cricket.highlightly.net"
 
-# ── Cache storage ──
+# ── Cache ──
+CACHE_TIME = 900  # 15 minutes
+
 cache = {
     "matches": None,
     "matches_time": 0,
@@ -16,8 +23,12 @@ cache = {
     "series_time": 0
 }
 
-CACHE_TIME = 900  # 15 minutes in seconds
+highlightly_cache = {
+    "matches": None,
+    "matches_time": 0
+}
 
+# ── CricAPI functions ──
 def get_matches():
     current_time = time.time()
     if cache["matches"] is None or current_time - cache["matches_time"] > CACHE_TIME:
@@ -27,11 +38,11 @@ def get_matches():
         if data.get("status") == "success":
             cache["matches"] = data["data"]
             cache["matches_time"] = current_time
-            print("✅ Matches fetched from API")
+            print("✅ CricAPI matches fetched")
         else:
-            print("❌ API error:", data)
+            print("❌ CricAPI error:", data)
     else:
-        print("📦 Matches loaded from cache")
+        print("📦 CricAPI from cache")
     return cache["matches"] or []
 
 def get_series():
@@ -43,53 +54,116 @@ def get_series():
         if data.get("status") == "success":
             cache["series"] = data["data"]
             cache["series_time"] = current_time
-            print("✅ Series fetched from API")
+            print("✅ Series fetched")
         else:
-            print("❌ API error:", data)
+            print("❌ Series error:", data)
     else:
-        print("📦 Series loaded from cache")
+        print("📦 Series from cache")
     return cache["series"] or []
 
+# ── Highlightly functions ──
+def get_highlightly_matches():
+    current_time = time.time()
+    if highlightly_cache["matches"] is None or current_time - highlightly_cache["matches_time"] > CACHE_TIME:
+        headers = {
+            "x-rapidapi-key": HIGHLIGHTLY_KEY,
+            "x-rapidapi-host": HIGHLIGHTLY_HOST
+        }
+        params = {"date": str(date.today())}
+        response = requests.get(
+            f"{HIGHLIGHTLY_URL}/matches",
+            headers=headers,
+            params=params
+        )
+        data = response.json()
+        if "data" in data:
+            highlightly_cache["matches"] = data["data"]
+            highlightly_cache["matches_time"] = current_time
+            print("✅ Highlightly matches fetched")
+        else:
+            print("❌ Highlightly error:", data)
+    else:
+        print("📦 Highlightly from cache")
+    return highlightly_cache["matches"] or []
+
+def get_match_detail(match_id):
+    headers = {
+        "x-rapidapi-key": HIGHLIGHTLY_KEY,
+        "x-rapidapi-host": HIGHLIGHTLY_HOST
+    }
+    response = requests.get(
+        f"{HIGHLIGHTLY_URL}/matches/{match_id}",
+        headers=headers
+    )
+    data = response.json()
+
+    if isinstance(data, list) and len(data) > 0:
+        match = data[0]
+        # Print all available keys
+        print("✅ Match keys:", list(match.keys()))
+        print("Has squad:", "squad" in match)
+        print("Has statistics:", "statistics" in match)
+        print("Has inplayData:", "inplayData" in match)
+        print("Has bestBatsmen:", "bestBatsmen" in match)
+        return match
+    return None
 
 # ── Routes ──
 
 @app.route("/")
 def index():
-    matches = get_matches()
+    matches = get_highlightly_matches()
 
-    grouped = {}
+    live = {}
+    upcoming = {}
+    completed = {}
+
     for match in matches:
-        name = match.get("name", "")
-        parts = name.split(",")
-        series = parts[-1].strip() if len(parts) >= 2 else "Other Matches"
-        if series not in grouped:
-            grouped[series] = []
-        grouped[series].append(match)
+        status = match.get("state", {}).get("description", "")
+        league = match.get("league", {}).get("name", "Other")
 
-    return render_template("index.html", grouped=grouped)
+        if status in ["In play", "Tea", "Drinks", "Lunch", "Stumps", "Innings break", "Timeout"]:
+            if league not in live:
+                live[league] = []
+            live[league].append(match)
+
+        elif status in ["Scheduled", "Match delayed"]:
+            if league not in upcoming:
+                upcoming[league] = []
+            upcoming[league].append(match)
+
+        elif status == "Finished":
+            if league not in completed:
+                completed[league] = []
+            completed[league].append(match)
+
+    return render_template("index.html",
+                         live=live,
+                         upcoming=upcoming,
+                         completed=completed)
+
+
+@app.route("/league/<path:league_name>")
+def league_matches(league_name):
+    matches = get_highlightly_matches()
+    league_list = [m for m in matches if m.get("league", {}).get("name", "") == league_name]
+    return render_template("league.html", league_name=league_name, matches=league_list)
 
 
 @app.route("/match/<match_id>")
 def match_detail(match_id):
-    # Check cache first
-    matches = get_matches()
-    match = next((m for m in matches if m["id"] == match_id), None)
-
-    if not match:
-        # Fetch individually if not in cache
-        url = f"https://api.cricapi.com/v1/match_info?apikey={API_KEY}&id={match_id}"
-        response = requests.get(url)
-        data = response.json()
-        if data.get("status") != "success":
-            return render_template("match.html", match=None, error="Match not found.")
-        match = data["data"]
-
-    return render_template("match.html", match=match)
+    match = get_match_detail(match_id)
+    if match:
+        return render_template("match.html", match=match)
+    return render_template("match.html", match=None, error="Match not found.")
 
 
 @app.route("/standings")
 def standings():
     series_list = get_series()
+    if not series_list:
+        return render_template("standings.html", series_list=[],
+                             error="API limit reached. Try again later.")
     return render_template("standings.html", series_list=series_list)
 
 
@@ -104,32 +178,60 @@ def player_search():
     if not name:
         return render_template("players.html", error="Please enter a player name")
 
-    search_url = f"https://api.cricapi.com/v1/players?apikey={API_KEY}&offset=0&search={name}"
-    search_res = requests.get(search_url).json()
-
-    if search_res.get("status") != "success":
-        return render_template("players.html", error="API error. Try again.")
+    headers = {
+        "x-rapidapi-key": HIGHLIGHTLY_KEY,
+        "x-rapidapi-host": HIGHLIGHTLY_HOST
+    }
+    params = {"name": name, "limit": 10}
+    search_res = requests.get(
+        f"{HIGHLIGHTLY_URL}/players",
+        headers=headers,
+        params=params
+    ).json()
 
     players_list = search_res.get("data", [])
     if len(players_list) == 0:
         return render_template("players.html", error="No player found. Try another name.")
 
     player_id = players_list[0]["id"]
+    info_res = requests.get(
+        f"{HIGHLIGHTLY_URL}/players/{player_id}",
+        headers=headers
+    ).json()
 
-    info_url = f"https://api.cricapi.com/v1/players_info?apikey={API_KEY}&id={player_id}"
-    info_res = requests.get(info_url).json()
-
-    if info_res.get("status") != "success":
+    if isinstance(info_res, list) and len(info_res) > 0:
+        player = info_res[0]
+    elif isinstance(info_res, dict):
+        player = info_res
+    else:
         return render_template("players.html", error="Could not load player details.")
 
-    player = info_res.get("data", {})
     return render_template("players.html", player=player)
 
 
 @app.route("/ticker")
 def ticker():
-    matches = get_matches()  # uses cache, no extra API hit
+    matches = get_highlightly_matches()
     return jsonify(matches)
+
+
+@app.route("/debug-match/<match_id>")
+def debug_match(match_id):
+    headers = {
+        "x-rapidapi-key": HIGHLIGHTLY_KEY,
+        "x-rapidapi-host": HIGHLIGHTLY_HOST
+    }
+    response = requests.get(
+        f"{HIGHLIGHTLY_URL}/matches/{match_id}",
+        headers=headers
+    )
+    return response.text
+
+
+@app.route("/test-highlightly")
+def test_highlightly():
+    matches = get_highlightly_matches()
+    return jsonify(matches[:3])
 
 
 @app.route("/add", methods=["GET", "POST"])
@@ -141,8 +243,10 @@ def add_match():
         status = request.form["status"]
         conn = sqlite3.connect("cricket.db")
         cursor = conn.cursor()
-        cursor.execute("INSERT INTO matches (team1, team2, score, status) VALUES (?, ?, ?, ?)",
-                       (team1, team2, score, status))
+        cursor.execute(
+            "INSERT INTO matches (team1, team2, score, status) VALUES (?, ?, ?, ?)",
+            (team1, team2, score, status)
+        )
         conn.commit()
         conn.close()
         return redirect("/")
@@ -167,14 +271,43 @@ def about():
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
-from flask import Response
 
-@app.route('/sitemap.xml')
+
+@app.route("/sitemap.xml")
 def sitemap():
-    return Response(
-        render_template('sitemap.xml'),
-        mimetype='application/xml'
-    )
+    try:
+        with open("sitemap.xml", "r") as f:
+            content = f.read()
+        return Response(content, mimetype="application/xml")
+    except:
+        return Response("", mimetype="application/xml")
+    
+@app.route("/debug-player/<name>")
+def debug_player(name):
+    headers = {
+        "x-rapidapi-key": HIGHLIGHTLY_KEY,
+        "x-rapidapi-host": HIGHLIGHTLY_HOST
+    }
+    params = {"name": name, "limit": 5}
+    res = requests.get(f"{HIGHLIGHTLY_URL}/players", headers=headers, params=params)
+    return res.text
+
+@app.route("/debug-inplay/<match_id>")
+def debug_inplay(match_id):
+    headers = {
+        "x-rapidapi-key": HIGHLIGHTLY_KEY,
+        "x-rapidapi-host": HIGHLIGHTLY_HOST
+    }
+    res = requests.get(f"{HIGHLIGHTLY_URL}/matches/{match_id}", headers=headers)
+    data = res.json()
+    if isinstance(data, list) and len(data) > 0:
+        match = data[0]
+        return jsonify({
+            "inplayData": match.get("inplayData", {}),
+            "statistics": match.get("statistics", [{}])[0] if match.get("statistics") else {},
+            "squad": match.get("squad", [{}])[0] if match.get("squad") else {}
+        })
+    return jsonify({})
 
 
 if __name__ == "__main__":

@@ -72,31 +72,23 @@ async function loadTicker() {
         let html = '';
 
         matches.forEach(match => {
-            if (!match.teamInfo || match.teamInfo.length < 2) return;
+    const home = match.homeTeam?.abbreviation || '?';
+    const away = match.awayTeam?.abbreviation || '?';
+    const homeScore = match.state?.teams?.home?.score || '';
+    const awayScore = match.state?.teams?.away?.score || '';
+    const isLive = match.state?.description === 'In play';
 
-            const team1 = match.teamInfo[0].shortname || '?';
-            const team2 = match.teamInfo[1].shortname || '?';
+    let scoreText = homeScore ? `${home} ${homeScore} vs ${away} ${awayScore}` : `${home} vs ${away}`;
 
-            let scoreText = '';
-            if (match.score && match.score.length > 0) {
-                const s1 = match.score[0];
-                scoreText = `${s1.r}/${s1.w} (${s1.o})`;
-            }
-
-            let statusDot = '';
-            if (!match.matchEnded && match.matchStarted) {
-                statusDot = '<span style="color:#dc2626">●</span>';
-            }
-
-            html += `
-                <a href="/match/${match.id}" class="ticker-item">
-                    ${statusDot}
-                    <span class="ticker-teams">${team1} vs ${team2}</span>
-                    <span class="ticker-dot">•</span>
-                    <span class="ticker-score">${scoreText || match.status}</span>
-                </a>
-            `;
-        });
+    html += `
+        <a href="/match/${match.id}" class="ticker-item">
+            ${isLive ? '<span style="color:#dc2626">●</span>' : ''}
+            <span class="ticker-teams">${scoreText}</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-score">${match.state?.description || ''}</span>
+        </a>
+    `;
+});
 
         // Double the content so scroll looks infinite
         const track = document.getElementById('tickerTrack');

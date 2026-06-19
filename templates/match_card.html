@@ -1,0 +1,67 @@
+<a href="/match/{{ match.id }}" style="text-decoration:none">
+<div class="match-card">
+
+    <!-- Header -->
+    <div class="card-header">
+        <span class="tournament-name">{{ match.league.name | truncate(30) }}</span>
+        <span class="match-type">{{ match.format }}</span>
+    </div>
+
+    <!-- Teams -->
+    <div class="teams-section">
+        <div class="team-row">
+            <div class="team-left">
+                {% if match.homeTeam.logo %}
+                <img src="{{ match.homeTeam.logo }}" class="team-flag" />
+                {% else %}
+                <span style="font-size:18px">🏏</span>
+                {% endif %}
+                <span class="team-name">{{ match.homeTeam.abbreviation }}</span>
+            </div>
+            <span class="team-score">
+                {% if match.state.teams.home.score %}
+                    {{ match.state.teams.home.score }}
+                    <span class="team-overs">{{ match.state.teams.home.info or '' }}</span>
+                {% else %} — {% endif %}
+            </span>
+        </div>
+
+        <div class="team-row">
+            <div class="team-left">
+                {% if match.awayTeam.logo %}
+                <img src="{{ match.awayTeam.logo }}" class="team-flag" />
+                {% else %}
+                <span style="font-size:18px">🏏</span>
+                {% endif %}
+                <span class="team-name">{{ match.awayTeam.abbreviation }}</span>
+            </div>
+            <span class="team-score">
+                {% if match.state.teams.away.score %}
+                    {{ match.state.teams.away.score }}
+                    <span class="team-overs">{{ match.state.teams.away.info or '' }}</span>
+                {% else %} — {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+        {% set status = match.state.description %}
+        {% if status == "In play" %}
+            <span class="status-live">🔴 LIVE</span>
+        {% elif status in ["Tea", "Drinks", "Lunch", "Stumps"] %}
+            <span class="status-live">⏸️ {{ status }}</span>
+        {% elif status == "Finished" %}
+            <span class="result-text">🏆 {{ match.state.report | truncate(35) if match.state.report else 'Completed' }}</span>
+        {% elif status == "Match delayed" %}
+            <span class="status-upcoming">⚠️ Delayed</span>
+        {% elif status == "Scheduled" %}
+            <span class="status-upcoming">🕐 {{ match.startTime[11:16] }} UTC</span>
+        {% else %}
+            <span style="color:#64748b;font-size:11px">{{ status }}</span>
+        {% endif %}
+        <span class="card-link">Details →</span>
+    </div>
+
+</div>
+</a>
